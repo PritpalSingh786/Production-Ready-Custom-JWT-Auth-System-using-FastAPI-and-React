@@ -883,7 +883,7 @@ It is a Postman Collection v2.1 file.
 
 | Variable | What to set |
 |---|---|
-| `baseUrl` | Defaults to `http://localhost:8000/api/users` |
+| `baseUrl` | Defaults to `http://localhost:6002/api/users` |
 | `userId` | Your test username |
 | `email` | Your test email address |
 | `password` | Your test password |
@@ -1061,12 +1061,12 @@ The supplied `docker-compose.yml` defines these services:
 
 | Service | Purpose | Default host port |
 |---|---|---:|
-| `postgres` | PostgreSQL database | 5433 |
-| `pgadmin` | Database GUI | 5050 |
-| `redis` | Redis | 6382 |
-| `web` | FastAPI + Socket.IO | 8000 |
+| `postgres` | PostgreSQL database | 6003 |
+| `pgadmin` | Database GUI | 6005 |
+| `redis` | Redis | 6004 |
+| `web` | FastAPI + Socket.IO | 6002 |
 | `celery_worker` | Background task worker | No public port |
-| `frontend` | Built frontend served by Nginx | 3000 |
+| `frontend` | Built frontend served by Nginx | 6001 |
 
 First configure `.env` in the repository root. For containers, use `postgres:5432` and `redis:6379` in the connection URLs, not the host-mapped ports.
 
