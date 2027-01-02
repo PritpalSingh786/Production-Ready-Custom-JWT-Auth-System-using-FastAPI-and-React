@@ -5,7 +5,7 @@ celery_worker = Celery(
     "auth_project",
     broker=settings.REDIS_URL,
     backend=settings.REDIS_URL,
-    include=["app.tasks.email_tasks"],
+    include=["app.tasks.email_tasks", "app.tasks.analysis_tasks"],
 )
 celery_worker.conf.update(
     task_serializer="json",

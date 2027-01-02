@@ -39,6 +39,7 @@ export default function useSocketIO(enabled = true) {
     const onConnect = () => {
       console.info("Socket.IO connected:", socket.id);
       setConnectionStatus("connected");
+      window.dispatchEvent(new Event("socket_connected"));
     };
 
     const onConnectError = (error) => {
@@ -73,6 +74,10 @@ export default function useSocketIO(enabled = true) {
     socket.on("disconnect", onDisconnect);
     socket.io.on("reconnect_failed", onReconnectFailed);
     socket.on("logout_notification", onRemoteLogout);
+
+    socket.on("analysis_progress", (detail) =>
+      window.dispatchEvent(new CustomEvent("analysis_progress", { detail }))
+    );
 
     dispatch(setWebSocket(socket));
 

@@ -8,7 +8,8 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.config import settings
-from app.routers import users
+from app.routers import users, analysis, github
+from app.logging_config import get_logger
 from app.socketio_server import sio
 from app.celery_app import celery_worker
 from app.limiter import limiter
@@ -36,6 +37,24 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+request_log = get_logger("requests", "app.log")
+
+
+@app.middleware("http")
+async def log_requests(request, call_next):
+    response = await call_next(request)
+    # path only: query strings can carry tokens
+    path = request.url.path
+    if "-template/" in path:
+        path = path.split("-template/")[0] + "-template/***"
+    request_log.info("%s %s %s", request.method, path, response.status_code)
+    return response
+
+
+app.include_router(analysis.router, prefix="/api/analyses", tags=["analyses"])
+
+app.include_router(github.router, prefix="/api/github", tags=["github"])
 
 # Templates
 templates = Jinja2Templates(directory="templates")

@@ -25,6 +25,14 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_LIFETIME: int = 15
     REFRESH_TOKEN_LIFETIME: int = 7
 
+    GITHUB_TOKEN: str = ""
+    GITHUB_CLIENT_ID: str = ""
+    GITHUB_CLIENT_SECRET: str = ""
+    DAILY_SCAN_LIMIT_CONNECTED: int = 100
+    SCAN_CACHE_MINUTES: int = 60
+    DAILY_SCAN_LIMIT: int = 20
+    MAX_ACTIVE_SCANS: int = 2
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property

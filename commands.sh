@@ -286,3 +286,44 @@ sudo lsof -i :8000
 # Kill process on port 8000
 sudo kill -9 $(sudo lsof -t -i:8000)
 
+
+**Dhyan rahe: isse users samet saara data hamesha ke liye delete ho jayega.** Tables bane rahenge. Commands `docker-compose.yml` wale folder mein chalao.
+
+**1. Pehle backup lo**
+
+```bash
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql
+```
+
+**2. Web aur worker roko, taaki beech mein kuch save na ho**
+
+```bash
+docker compose stop web celery_worker
+```
+
+**3. Saare tables khali karo**
+
+```bash
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "TRUNCATE users, devices, github_profiles, user_analyses, repositories, repo_extension_stats RESTART IDENTITY CASCADE;"'
+```
+
+**4. Redis bhi saaf karo** (queue, daily limit aur cached keys). `YOUR_REDIS_PASSWORD` ki jagah `.env` wala password likho:
+
+```bash
+docker compose exec redis redis-cli -a YOUR_REDIS_PASSWORD FLUSHALL
+```
+
+**5. Wapas chalu karo**
+
+```bash
+docker compose start web celery_worker
+```
+
+Iske baad dobara register karna padega.
+
+**Sirf GitHub analyzer ka data** hatana ho aur users rakhne hon, to step 3 mein ye query use karo:
+
+```sql
+TRUNCATE github_profiles, user_analyses, repositories, repo_extension_stats CASCADE;
+```
+

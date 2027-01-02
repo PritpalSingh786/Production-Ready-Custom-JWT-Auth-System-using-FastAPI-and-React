@@ -16,6 +16,7 @@ try:
     from app.models.user import User, Device
 except ImportError:
     pass
+import app.models.analysis  # noqa: F401
 
 config = context.config
 

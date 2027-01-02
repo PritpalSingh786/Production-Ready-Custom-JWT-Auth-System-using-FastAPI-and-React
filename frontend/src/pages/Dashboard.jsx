@@ -1,18 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  ShieldCheck,
-  Mail,
-  Fingerprint,
-  RefreshCw,
-  CheckCircle2,
-  Radio,
-} from "lucide-react";
+import { ShieldCheck, Mail, Fingerprint, RefreshCw, Radio } from "lucide-react";
 import api from "../app/api";
 import { setDeviceId, setUser } from "../features/auth/authSlice";
 import Navbar from "../components/Navbar";
 import LoadingSpinner from "../components/LoadingSpinner";
 import useSocketIO from "../hooks/useSocketIO";
+import AnalysisPanel from "../features/analysis/AnalysisPanel";
 
 export default function Dashboard() {
   const dispatch = useDispatch();
@@ -96,14 +90,7 @@ export default function Dashboard() {
 
         {authError && <div className="error-alert">{authError}</div>}
 
-        <div className="status-banner">
-          <div className="status-check"><CheckCircle2 size={20} /></div>
-          <div>
-            <strong>Your account session is active</strong>
-            <p>You are authenticated and your protected workspace is ready.</p>
-          </div>
-          <span className="status-pill">SECURE</span>
-        </div>
+        <AnalysisPanel />
 
         <div className="section-heading">
           <div>
@@ -137,18 +124,6 @@ export default function Dashboard() {
             <strong>JWT Protected</strong>
             <small>Short-lived access token</small>
           </article>
-        </div>
-
-        <div className="security-panel">
-          <div className="security-panel-icon"><ShieldCheck size={20} /></div>
-          <div>
-            <strong>Security is handled automatically</strong>
-            <p>
-              When your access token expires, the app attempts a secure refresh
-              using your HttpOnly cookie. If your refresh session has expired,
-              you’ll be asked to sign in again.
-            </p>
-          </div>
         </div>
 
         <div className="socket-status">

@@ -421,7 +421,6 @@ def login(
 
     try:
 
-        print("tryyyyyyyyyy")
 
         send_new_login_alert_task.delay(
             user_email=user.email,
@@ -432,15 +431,6 @@ def login(
             platform=payload.platform,
             reset_token=secure_token,
         )
-        print(send_new_login_alert_task.delay(
-                    user_email=user.email,
-                    user_id=str(user.id),
-                    userId=user.user_id,
-                    device_name=device_name,
-                    ip_address=ip_address or "Unknown",
-                    platform=payload.platform,
-                    reset_token=secure_token,
-                ))
 
     except Exception:
         pass
@@ -463,7 +453,6 @@ def login(
             max_age=settings.REFRESH_TOKEN_LIFETIME * 86400,
             path="/api/users/",
         )
-        print("helloooooooooooooooo")
 
         return LoginResponse(
             access=access_token,

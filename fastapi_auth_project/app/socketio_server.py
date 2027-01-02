@@ -64,6 +64,7 @@ async def connect(sid, environ, auth):
 
     room = f"user_{user_id}_{device_id}"
     await sio.enter_room(sid, room)
+    await sio.enter_room(sid, f"analysis_{user_id}")
     await sio.save_session(
         sid,
         {

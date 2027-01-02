@@ -63,6 +63,22 @@
       "key": "securePasswordToken",
       "value": "SECURE_TOKEN_FROM_EMAIL_OR_FLOW",
       "type": "string"
+    },
+    {
+      "key": "apiUrl",
+      "value": "http://localhost:6002/api/analyses"
+    },
+    {
+      "key": "githubUser",
+      "value": "PritpalSingh786"
+    },
+    {
+      "key": "analysisId",
+      "value": ""
+    },
+    {
+      "key": "secondAnalysisId",
+      "value": ""
     }
   ],
   "item": [
@@ -417,6 +433,241 @@
               ]
             },
             "description": "HTML page opened from password-reset email."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GitHub Analyzer",
+      "item": [
+        {
+          "name": "Start analysis",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"{{githubUser}}\"}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json(); if (d.id) pm.collectionVariables.set('analysisId', d.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My analyses",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Analysis report",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/{{analysisId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Final analysis (all profiles)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/global"
+          },
+          "response": []
+        },
+        {
+          "name": "Scan limits",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{apiUrl}}/limits"
+          },
+          "response": []
+        },
+        {
+          "name": "Compare profiles",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "{{apiUrl}}/compare?a={{analysisId}}&b={{secondAnalysisId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "GitHub connection status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "http://localhost:6002/api/github"
+          },
+          "response": []
+        },
+        {
+          "name": "Start GitHub connect",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "http://localhost:6002/api/github/connect"
+          },
+          "response": []
+        },
+        {
+          "name": "Disconnect GitHub",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": "http://localhost:6002/api/github"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove analysis",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/{{analysisId}}"
           },
           "response": []
         }
